@@ -8,7 +8,7 @@
    - Scores: one row per student; each part = 1st try → latest try, how many tries, the best (a test retake is a try);
    - Question heat map: a part · 1st try or latest try; one row per student who finished it, one column per question
      (1–15, the real IAB's order); ✓ right, ✗ missed; the bottom row = % of those students who got it right
-     (green ≥ 80 = 12 of 15 · yellow ≥ 53 = 8 of 15 · orange ≥ 40 · red below — the real IAB's lines, see heatClass);
+     (green ≥ 80 = 12 of 15 · yellow ≥ 47 = 7 of 15 · red below — the real IAB's three colors, see heatClass);
    - ⭐ Top 3 / 🔁 Bottom 3: the questions the most / the fewest students got right (a tie goes to the earlier question).
    - 🔎 WHAT EACH STUDENT PICKED (Marcos 11/18, from the reading sites): every ✓ / ✗ and every question number is a
      button. A ✗ opens that student's own question (a Warm-Up or Practice version has its own numbers), what they
@@ -57,9 +57,12 @@
   };
   /* 🟩🟨 THE REAL IAB'S LINES (Marcos 11/30, "match it"): Mr. O's class on the real Base Ten IAB last year (2025-26,
      the state's report) — 12–15 of 15 right was Above Standard (green), 8–11 At/Near (yellow), 6 or fewer Below
-     (red); nobody had 7. So green starts at 12 of 15 (80%) and yellow at 8 of 15 (53%, was 60% = 9). The state
-     publishes no number-right line: this is one class's real results, not a rule. Orange and red stay the site's own. */
-  const heatClass = pct => (pct >= 80 ? 'h-hi' : pct >= 53 ? 'h-mid' : pct >= 40 ? 'h-low' : 'h-bad');
+     (red); nobody had 7. The district's numbers on that report (652 students, 50.5% Below, the questions' averages
+     adding up to 6.67 right) only fit "Below = 6 or fewer", so 7 counts as At/Near (a model's estimate, not proof).
+     Marcos 11/30 "Yes, set those": the real report's three colors — green from 12 of 15 (80%), yellow from 7 of 15
+     (47%), red 6 or fewer; no orange (was: yellow from 60%, orange from 40%). The state publishes no number-right
+     line: these are last year's real results, not a rule. */
+  const heatClass = pct => (pct >= 80 ? 'h-hi' : pct >= 47 ? 'h-mid' : 'h-bad');
 
   // "[A12.2] (Skill) … (picked: True) | [A03] …" → the questions missed: { A12, A03 }
   function missedOf(wrongQuestions) {
