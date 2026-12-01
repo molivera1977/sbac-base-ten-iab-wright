@@ -2564,6 +2564,7 @@ const app = {
       ? `${FORM_NAMES[this.currentForm]}${retakeTag(this.currentForm)} · Guest view — this score was not saved`
       : `${formLabel(attemptNum)}${attemptNum > 1 ? ' · Attempt ' + attemptNum : ''} · ${this.studentName}`;
     document.getElementById('final-msg').textContent = msg;
+    this._showNextStep();   // 📝 Go to Test Form A after a passed Practice (12/1)
 
     const pctEl = document.getElementById('final-percent');
     pctEl.innerHTML = `${this.score}/${total}<br><small style="font-size:0.5em;color:${pct>=70?'var(--correct)':'var(--danger)'};">${pct}% · ${letter}</small>`;
@@ -2876,6 +2877,36 @@ const app = {
       </body></html>`;
     const w = window.open('', '_blank');
     w.document.write(html); w.document.close(); w.print();
+  },
+
+  /* 12/1 (Marcos, a student passed the Practice, then practiced again: "why did he not get pushed to the next review"):
+     a passed Practice sends the student on. The score screen names Test Form A with a big button that starts it the
+     menu's own way (its school-hours check, its one try). Not after a Practice under 70% (the best try counts, as on
+     the menu), a finished Test Form A, Test Form A switched off, the teacher's Review Mode or a guest's view.
+     Outside school hours: a note, no button. */
+  _showNextStep() {
+    const btn = document.getElementById('end-next-btn'), note = document.getElementById('end-next-note');
+    const name = this.studentName;
+    const earned = this.currentForm === 'P' && !reviewMode && !SHARE_MODE && !!name &&
+      TEST_A_OPEN && !testDone(name, 'A') && !waitFor('A', name);
+    const now = earned && formOpen('A');
+    // the words follow this site's own gate: 70% here = "passed"; Mrs. Wright's copy (any score) = "finished"
+    const did = PASS_PCT > 0 ? 'You passed the Practice!' : 'You finished the Practice!';
+    if (btn) {
+      btn.classList.toggle('hidden', !now);
+      const sub = btn.querySelector('.form-btn-sub');
+      if (sub) sub.textContent = `${did} Test Form A is open now. One try.`;
+    }
+    if (note) {
+      note.classList.toggle('hidden', !earned || now);
+      note.textContent = `🔓 ${did} Test Form A is next. You take it at school.`;
+    }
+  },
+
+  /* 📝 Go to Test Form A (the score screen) — the same way in as the menu's button */
+  goToTestA() {
+    stopConfetti();
+    this.attemptStart('A');
   },
 
   /* ── END SCREEN ACTIONS ── */
